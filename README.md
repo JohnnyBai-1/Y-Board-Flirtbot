@@ -8,7 +8,7 @@ It gives every Y-Board owner hands-free, bilingual (English / Chinese) AI
 conversation for daily chat, language learning, and exploring AI — **no
 programming experience required**.
 
-> **Author:** [Johnny Bai](https://github.com/) — **Version:** v0.1.0-beta.1
+> **Author:** [Johnny Bai](https://github.com/JohnnyBai-1) — **Version:** v0.1.0-beta.1
 
 ---
 

@@ -6,7 +6,7 @@ Prepared 2026-12-09, updated 2026-12-14. Status: **ready for review — NOT yet 
 
 - **Project:** Y-Board-AI — an independent, general-purpose AI voice assistant
   for the Y-Board, developed on top of FlirtBot + Xiaozhi ESP32.
-- **Author:** Johnny Bai (contact: GitHub profile — URL placeholder in README)
+- **Author:** Johnny Bai (contact: https://github.com/JohnnyBai-1)
 - **License:** MIT (original code)
 - **Version:** v0.1.0-beta.1
 
@@ -48,8 +48,7 @@ references `esp-wifi-connect`.
 
 1. ~~Confirm the fall-trigger + emergency-audio removal is acceptable.~~
    Confirmed 2026-12-14.
-2. GitHub profile URL — author link in README still uses the
-   `https://github.com/` placeholder; replace with the real profile URL.
+2. ~~GitHub profile URL.~~ Set to https://github.com/JohnnyBai-1 (2026-12-14).
 3. ~~Add a demo video link.~~ Added 2026-12-14 (real-time AI chat + FlirtBot
    non-real-time features).
 4. ~~Authorize creating the public GitHub repository, pushing, and enabling
