@@ -77,7 +77,7 @@ struct Phrase {
 };
 
 Phrase greetings[] = {
-    {"Hello there!", "你好呀！", "Ni hao ya!"},
+    {"I'm FlirtBot", "你好呀！", "Ni hao ya!"},
     {"How are you?", "你好吗？", "Ni hao ma?"},
     {"Nice to see you!", "很高兴见到你！", "Hen gao xing!"},
     {"Have a great day!", "祝你今天愉快！", "Zhu ni kai xin!"},

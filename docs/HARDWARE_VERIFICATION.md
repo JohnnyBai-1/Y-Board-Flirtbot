@@ -1,6 +1,6 @@
 # Hardware verification and stable-release gate
 
-Version **v0.1.0-beta.2** is a verification candidate. Do not promote it to
+Version **v0.1.0-beta.3** is a verification candidate. Do not promote it to
 v0.1.0 stable until every section below passes on a Y-Board v4.
 
 ## 1. Public firmware installation

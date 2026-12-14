@@ -8,7 +8,7 @@ It gives every Y-Board owner hands-free, bilingual (English / Chinese) AI
 conversation for daily chat, language learning, and exploring AI — **no
 programming experience required**.
 
-> **Author:** [Johnny Bai](https://github.com/JohnnyBai-1) — **Version:** v0.1.0-beta.2
+> **Author:** [Johnny Bai](https://github.com/JohnnyBai-1) — **Version:** v0.1.0-beta.3
 
 ---
 
@@ -73,8 +73,8 @@ The installer files live in `web-flash/` (`index.html` + `manifest.json`).
 
 ## Download / 下载
 
-- [Release v0.1.0-beta.2](https://github.com/JohnnyBai-1/Y-Board-Flirtbot/releases/tag/v0.1.0-beta.2)
-- [SHA-256 checksums](https://github.com/JohnnyBai-1/Y-Board-Flirtbot/releases/download/v0.1.0-beta.2/SHA256SUMS.txt)
+- [Release v0.1.0-beta.3](https://github.com/JohnnyBai-1/Y-Board-Flirtbot/releases/tag/v0.1.0-beta.3)
+- [SHA-256 checksums](https://github.com/JohnnyBai-1/Y-Board-Flirtbot/releases/download/v0.1.0-beta.3/SHA256SUMS.txt)
 
 The web installer is recommended for Y-Board v4. Download the separate app
 image when you already have a compatible bootloader and partition table.

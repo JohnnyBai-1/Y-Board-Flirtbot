@@ -97,6 +97,36 @@ static bool commitLibrary(const std::vector<Entry> lists[2], uint32_t nextId) {
     activeLibrary=target; libraryRevision=h.generation; nextPhraseId=nextId;
     return true;
 }
+static bool isCowbotGreeting(const char *text) {
+    if (!text) return false;
+    char normalized[80] = {};
+    size_t n = 0;
+    for (const unsigned char *p = (const unsigned char *)text; *p && n + 1 < sizeof(normalized); ++p) {
+        if (*p >= 'A' && *p <= 'Z') {
+            normalized[n++] = (char)(*p - 'A' + 'a');
+        } else if ((*p >= 'a' && *p <= 'z') || (*p >= '0' && *p <= '9')) {
+            normalized[n++] = (char)*p;
+        }
+    }
+    normalized[n] = 0;
+    return !strcmp(normalized, "hellocowbot") ||
+           !strcmp(normalized, "helloimcowbot") ||
+           !strcmp(normalized, "helloiamcowbot") ||
+           !strcmp(normalized, "hiimcowbot") ||
+           !strcmp(normalized, "imcowbot") ||
+           !strcmp(normalized, "iamcowbot");
+}
+
+static bool migrateCowbotGreeting() {
+    for (auto &entry : phrases[0]) {
+        if (entry.id == 1 && isCowbotGreeting(entry.text.en)) {
+            snprintf(entry.text.en, sizeof(entry.text.en), "%s", "I'm FlirtBot");
+            return true;
+        }
+    }
+    return false;
+}
+
 static void loadLibrary() {
     for(int i=0;i<6;++i) phrases[0].push_back({(uint32_t)i+1,greetings[i]});
     for(int i=0;i<4;++i) phrases[1].push_back({(uint32_t)i+7,flirts[i]});
@@ -111,9 +141,15 @@ static void loadLibrary() {
             libraryRevision=h.generation; nextPhraseId=h.nextId; activeLibrary=slot; found=true;
         }
     }
-    if(found) libraryWritable=true;
-    else if(!filesExist) {
+    if(found) {
+        libraryWritable=true;
+        if(migrateCowbotGreeting() && !commitLibrary(phrases,nextPhraseId)) {
+            libraryWritable=false;
+            ESP_LOGE(TAG,"Greeting migration could not be saved; using updated text in RAM");
+        }
+    } else if(!filesExist) {
         for(int slot=0;slot<10;++slot) { PhraseDisk d={}; if(recoverText(slot,d)) phrases[slot<6?0:1][slot<6?slot:slot-6].text=d.phrase; }
+        migrateCowbotGreeting();
         libraryWritable=commitLibrary(phrases,nextPhraseId);
     } else ESP_LOGE(TAG,"Library damaged: read-only defaults; preserve SD for recovery");
     ESP_LOGI(TAG,"Library revision=%lu greeting=%u flirting=%u writable=%d",

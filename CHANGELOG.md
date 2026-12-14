@@ -2,6 +2,13 @@
 
 All notable changes to Y-Board-Flirtbot are documented here.
 
+## [0.1.0-beta.3] - 2026-12-14
+
+### Changed
+- The default main-screen greeting is now "I'm FlirtBot".
+- Existing SD phrase libraries migrate a saved "Hello, I'm Cowbot" greeting to
+  "I'm FlirtBot" once, while preserving the rest of the phrase library.
+
 ## [0.1.0-beta.2] - 2026-12-14
 
 Stability candidate for hardware verification.
