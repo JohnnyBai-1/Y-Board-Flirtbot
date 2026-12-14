@@ -1,0 +1,10 @@
+{
+    "type": "yboard",
+    "target": "esp32s3",
+    "builds": [
+        {
+            "name": "yboard",
+            "sdkconfig_append": []
+        }
+    ]
+}

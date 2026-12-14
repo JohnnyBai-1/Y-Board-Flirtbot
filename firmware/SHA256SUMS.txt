@@ -1,0 +1,2 @@
+527196d4ad5d6a6a0af0cb48e0669a5b932259f7a901bce3cce96ee4e087b986  y-board-ai.bin
+df7889b66bfa458cfb87462202742ac1e92dc04b4ceb437a4e9a58ba66c45c9f  y-board-ai-merged.bin

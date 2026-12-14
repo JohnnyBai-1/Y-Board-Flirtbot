@@ -1,0 +1,13 @@
+{
+  "name": "Y-Board-AI",
+  "version": "0.1.0-beta.1",
+  "home_assistant_domain": "",
+  "builds": [
+    {
+      "chipFamily": "ESP32-S3",
+      "parts": [
+        { "path": "../firmware/y-board-ai-merged.bin", "offset": 0 }
+      ]
+    }
+  ]
+}

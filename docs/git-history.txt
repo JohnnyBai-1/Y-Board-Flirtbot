@@ -1,0 +1,16 @@
+79c8e87 (HEAD -> ai-integration) Delete voice-change/web/USB upload + AI Mode resource isolation
+08035ce Backup: AI Mode working + WiFi provisioning fix (pre-SRAM-optimization)
+8fc011c Replace Arduino Wire MCP23017 driver with ESP-IDF i2c_master
+3ff08b5 Emergency OLED animation + AI Mode I2S release delay
+c020310 Replace C4 Mode with Fall Detection & Emergency Mode
+6ff4cd2 Add RGB emotion, amplitude lip sync, and audio-service cleanup
+56b5cef Add Wi-Fi AP+STA, volume control, and AI lip-sync state
+9e483c3 AI Mode wired: integrated firmware compiles + links
+d1e3268 Integrated firmware compiles + links (FlirtBot + xiaozhi AI)
+1ffab39 Add AI Mode Adapter (ai_mode.h) + lang/asset gen scripts
+46457c9 Vendor complete xiaozhi AI stack as xiaozhi_ai component (Approach B)
+8e6b97c Switch audio engine to LiteAudioEngine (drop AFE/esp-sr wake word)
+a37ca1f Vendor audio engine files (lite engine + ogg demuxer + debugger)
+a37d73b WIP: vendor xiaozhi AI core as components/xiaozhi_ai
+33f706b Add esp_audio_codec (Opus) dependency for AI integration
+cd596cb (main) Baseline: FlirtBot v1.3.2 + C4 + IR + RGB + fall-voice (unmodified)
