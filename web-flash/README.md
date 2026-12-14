@@ -12,10 +12,12 @@ This folder contains the files needed to flash Y-Board-AI from the browser via
 ## Deploying on GitHub Pages
 
 1. Push this repository to GitHub.
-2. Enable GitHub Pages (Settings → Pages → deploy from the `main` branch root,
-   or the `web-flash` folder as the site root).
-3. Open the Pages URL. Users click **Install Firmware**, pick the serial port,
-   and the merged image is flashed at offset `0x0`.
+2. Enable GitHub Pages from the **repository root** (`main` branch, `/` root) —
+   the manifest references `../firmware/y-board-ai-merged.bin`, so the
+   `web-flash` folder cannot be used as the site root on its own.
+3. Open `https://<user>.github.io/<repo>/web-flash/`. Users click
+   **Install Firmware**, pick the serial port, and the merged image is flashed
+   at offset `0x0`.
 
 > **Note:** Web Serial requires HTTPS — GitHub Pages provides this. It also
 > requires a desktop Chromium browser (Chrome/Edge/Opera); Safari and Firefox
