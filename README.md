@@ -60,7 +60,7 @@ AI."**
 
 1. Connect the Y-Board with a **data** USB cable. 用**数据** USB 线连接 Y-Board。
 2. Open the installer page at
-   https://johnnybai-1.github.io/Y-Board-AI/web-flash/ and click
+   https://johnnybai-1.github.io/Y-Board-Flirtbot/web-flash/ and click
    **Install Firmware**. 打开安装页,点击 **Install Firmware**。
 3. Pick the serial port. 选择串口。
 4. Wait for the flash to finish and the board to restart. 等待烧录完成并重启。
