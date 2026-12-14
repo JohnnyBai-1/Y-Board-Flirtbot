@@ -1,6 +1,14 @@
 # Y-Board-AI — Release Preparation Report
 
-Prepared 2026-12-09, updated 2026-12-14. Status: **ready for review — NOT yet published.**
+Prepared 2026-12-09, updated 2026-12-14. Status: **published** (v0.1.0-beta.1).
+
+## Published links
+
+- **Repository:** https://github.com/JohnnyBai-1/Y-Board-Flirtbot
+- **Web installer:** https://johnnybai-1.github.io/Y-Board-Flirtbot/web-flash/
+- **Demo videos:**
+  - Real-time AI conversation: https://www.youtube.com/watch?v=pS0ONQnJiJw&t=125s
+  - FlirtBot non-real-time features: https://www.youtube.com/watch?v=hmQWY1yGB-U&t=2s
 
 ## Version & author
 
@@ -44,7 +52,7 @@ clean build now uses the patched local component instead of downloading the
 unpatched registry version. Rebuild verified — `dependencies.lock` no longer
 references `esp-wifi-connect`.
 
-## Items requiring user confirmation
+## Items requiring user confirmation — all resolved
 
 1. ~~Confirm the fall-trigger + emergency-audio removal is acceptable.~~
    Confirmed 2026-12-14.
@@ -52,5 +60,5 @@ references `esp-wifi-connect`.
 3. ~~Add a demo video link.~~ Added 2026-12-14 (real-time AI chat + FlirtBot
    non-real-time features).
 4. ~~Authorize creating the public GitHub repository, pushing, and enabling
-   GitHub Pages for `web-flash/`.~~ Confirmed 2026-12-14; repo creation/push
-   still pending (GitHub username/URL not yet provided; `gh` CLI not installed).
+   GitHub Pages for `web-flash/`.~~ Published 2026-12-14 to
+   https://github.com/JohnnyBai-1/Y-Board-Flirtbot with GitHub Pages live.
