@@ -30,7 +30,7 @@ AI."**
 - **FlirtBot AI Mode Edition** — this README. Keeps the robot features and adds
   push-to-start Xiaozhi conversation.
 - **[Pure AI Wake-Word Edition](wake-word/README.md)** — standalone Xiaozhi
-  assistant with local WakeNet9 “Hi Espressif” activation. Includes its own
+  assistant with local WakeNet9 “Hi ESP” activation. Includes its own
   [browser installer](https://johnnybai-1.github.io/Y-Board-Flirtbot/wake-word/web-flash/)
   and [v1.0.0 release](https://github.com/JohnnyBai-1/Y-Board-Flirtbot/releases/tag/wake-word-v1.0.0).
 

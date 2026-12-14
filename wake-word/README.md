@@ -37,7 +37,7 @@ requires the matching installer.
 
 ## Features
 
-- Local WakeNet9 wake word: **Hi Espressif**
+- Local WakeNet9 wake word: **Hi ESP**
 - Xiaozhi cloud conversation with automatic listen support
 - OLED robot face and system messages
 - RGB state colors for listening, speaking, connecting, and provisioning
@@ -45,7 +45,7 @@ requires the matching installer.
 - Rotary volume control
 - BOOT long-press Wi-Fi provisioning
 
-This edition uses the built-in English **Hi Espressif** wake word. A custom
+This edition uses the built-in English **Hi ESP** wake word. A custom
 “Hi FlirtBot” model is not included.
 
 ## Install
@@ -63,7 +63,7 @@ partition table, OTA metadata, application, and WakeNet9/font assets.
 4. Hold BOOT for about 1.5 seconds to enter Wi-Fi provisioning.
 5. Connect to the Xiaozhi setup hotspot and configure your Wi-Fi network.
 6. Register the activation code in the Xiaozhi console.
-7. Say “Hi Espressif” and speak.
+7. Say “Hi ESP” and speak.
 
 Switching between the FlirtBot AI Mode edition and this edition requires the
 matching installer because the two firmwares use different partition layouts.
@@ -72,7 +72,7 @@ matching installer because the two firmwares use different partition layouts.
 
 | Input | Action |
 |---|---|
-| Say “Hi Espressif” | Start the assistant by voice |
+| Say “Hi ESP” | Start the assistant by voice |
 | Center button | Toggle conversation |
 | BOOT long-press (1.5 s) | Enter Wi-Fi configuration |
 | Rotary encoder | Adjust volume |

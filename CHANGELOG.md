@@ -6,7 +6,7 @@ All notable changes to Y-Board-Flirtbot are documented here.
 
 ### Added
 - Published the standalone pure-AI Y-Board firmware as a second edition.
-- Added Y-Board AFE/WakeNet9 support for the local “Hi Espressif” wake word.
+- Added Y-Board AFE/WakeNet9 support for the local “Hi ESP” wake word.
 - Added OLED, RGB state feedback, center-button chat toggle, rotary volume,
   and BOOT long-press Wi-Fi provisioning.
 - Added a dedicated browser installer, 8 MB merged image, checksum file, and
