@@ -2,6 +2,20 @@
 
 All notable changes to Y-Board-Flirtbot are documented here.
 
+## [0.1.0-beta.2] - 2026-12-14
+
+Stability candidate for hardware verification.
+
+### Fixed
+- AI Mode now stops the application event loop before resetting the protocol
+  and audio state.
+- Audio worker tasks are joined before Opus codecs, resamplers, timers, and
+  board audio channels are released.
+- Y-Board AI audio now releases both I2S channel handles on exit, allowing
+  FlirtBot to recreate its speaker and microphone channels.
+- Device state and one-time application listeners are reset cleanly, allowing
+  repeated AI Mode entry and exit without accumulating state.
+
 ## [0.1.0-beta.1] - 2026-12-14
 
 Initial beta release.

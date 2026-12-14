@@ -51,6 +51,9 @@
 #define AS_EVENT_WAKE_WORD_RUNNING          (1 << 1)
 #define AS_EVENT_AUDIO_PROCESSOR_RUNNING    (1 << 2)
 #define AS_EVENT_AUDIO_INPUT_STOP_REQUEST   (1 << 4)
+#define AS_EVENT_AUDIO_INPUT_EXITED         (1 << 5)
+#define AS_EVENT_AUDIO_OUTPUT_EXITED        (1 << 6)
+#define AS_EVENT_OPUS_CODEC_EXITED          (1 << 7)
 
 #define AS_OPUS_GET_FRAME_DRU_ENUM(duration_ms)                   \
     ((duration_ms) == 5 ? ESP_OPUS_ENC_FRAME_DURATION_5_MS :      \
@@ -112,7 +115,8 @@ public:
 
     void Initialize(AudioCodec* codec);
     void Start();
-    void Stop();
+    bool Stop();
+    void Shutdown();
     void EncodeWakeWord();
     std::unique_ptr<AudioStreamPacket> PopWakeWordPacket();
     const std::string& GetLastWakeWord() const;

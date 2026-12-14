@@ -75,6 +75,8 @@ static void aiRunTask(void*) {
     ESP_LOGI(TAG, "xiaozhi Application initialized");
     Application::GetInstance().Run();
     ESP_LOGI(TAG, "AI run task exited");
+    s_aiRunTaskHandle = nullptr;
+    vTaskDelete(nullptr);
 }
 
 bool enterAiMode() {
@@ -110,16 +112,19 @@ bool enterAiMode() {
         xTaskCreatePinnedToCore(aiAutoStartTask, "aiAutoStart", 3072, nullptr, 2, &s_autoStartHandle, 0);
     bool ok = xTaskCreatePinnedToCore(aiRunTask, "aiRun", 16384, nullptr, 3, &s_aiRunTaskHandle, 1) == pdPASS;
     ESP_LOGI(TAG, "run task create %s", ok ? "OK" : "FAILED");
+    if (!ok) {
+        s_aiModeActive.store(false);
+        startFlirtBotAp();
+        startPhoneServer();
+        setupSpeaker();
+        setupMicrophone();
+    }
     return ok;
 }
 
 void exitAiMode() {
     if (!s_aiModeActive.exchange(false)) return;
     ESP_LOGI(TAG, "exitAiMode: stopping AI");
-    if (s_aiRunTaskHandle) {
-        vTaskDelete(s_aiRunTaskHandle);
-        s_aiRunTaskHandle = nullptr;
-    }
     if (s_aiMemMonitorHandle) {
         vTaskDelete(s_aiMemMonitorHandle);
         s_aiMemMonitorHandle = nullptr;
@@ -128,8 +133,9 @@ void exitAiMode() {
         vTaskDelete(s_autoStartHandle);
         s_autoStartHandle = nullptr;
     }
-    // Stop the AI audio service (stops audio_output / opus_codec / input tasks).
-    Application::GetInstance().GetAudioService().Stop();
+    // Stop the application main loop and release protocol, codec tasks, Opus
+    // handles, timers and I2S channels before FlirtBot takes the hardware back.
+    Application::GetInstance().Shutdown();
     // Stop the STA so the next AI-mode entry re-runs StartStation cleanly, then
     // restore FlirtBot's SoftAP + web server.
     WifiManager::GetInstance().StopStation();
@@ -137,8 +143,12 @@ void exitAiMode() {
     startPhoneServer();
     logMem("after FlirtBot restore");
     ESP_LOGI(TAG, "re-initializing FlirtBot audio");
-    setupSpeaker();
-    setupMicrophone();
+    if (!setupSpeaker()) {
+        ESP_LOGE(TAG, "Failed to restore FlirtBot speaker");
+    }
+    if (!setupMicrophone()) {
+        ESP_LOGE(TAG, "Failed to restore FlirtBot microphone");
+    }
 }
 
 void aiToggleListening() {

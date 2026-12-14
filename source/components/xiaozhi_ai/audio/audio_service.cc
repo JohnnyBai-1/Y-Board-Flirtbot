@@ -57,6 +57,10 @@ AudioService::~AudioService() {
 }
 
 void AudioService::Initialize(AudioCodec* codec) {
+    if (codec_ != nullptr || audio_power_timer_ != nullptr) {
+        ESP_LOGW(TAG, "Shutting down stale audio state before reinitialization");
+        Shutdown();
+    }
     codec_ = codec;
     codec_->Start();
 
@@ -126,7 +130,9 @@ void AudioService::Initialize(AudioCodec* codec) {
 void AudioService::Start() {
     service_stopped_.store(false);
     xEventGroupClearBits(event_group_, AS_EVENT_AUDIO_TESTING_RUNNING | AS_EVENT_WAKE_WORD_RUNNING |
-        AS_EVENT_AUDIO_PROCESSOR_RUNNING | AS_EVENT_AUDIO_INPUT_STOP_REQUEST);
+        AS_EVENT_AUDIO_PROCESSOR_RUNNING | AS_EVENT_AUDIO_INPUT_STOP_REQUEST |
+        AS_EVENT_AUDIO_INPUT_EXITED | AS_EVENT_AUDIO_OUTPUT_EXITED |
+        AS_EVENT_OPUS_CODEC_EXITED);
 
     esp_timer_start_periodic(audio_power_timer_, 1000000);
 
@@ -135,6 +141,7 @@ void AudioService::Start() {
     xTaskCreatePinnedToCore([](void* arg) {
         AudioService* audio_service = (AudioService*)arg;
         audio_service->AudioInputTask();
+        xEventGroupSetBits(audio_service->event_group_, AS_EVENT_AUDIO_INPUT_EXITED);
         vTaskDelete(NULL);
     }, "audio_input", 2048 * 3, this, 8, &audio_input_task_handle_, 0);
 
@@ -142,6 +149,7 @@ void AudioService::Start() {
     xTaskCreate([](void* arg) {
         AudioService* audio_service = (AudioService*)arg;
         audio_service->AudioOutputTask();
+        xEventGroupSetBits(audio_service->event_group_, AS_EVENT_AUDIO_OUTPUT_EXITED);
         vTaskDelete(NULL);
     }, "audio_output", 2048 * 2, this, 4, &audio_output_task_handle_);
 #else
@@ -164,12 +172,15 @@ void AudioService::Start() {
     xTaskCreate([](void* arg) {
         AudioService* audio_service = (AudioService*)arg;
         audio_service->OpusCodecTask();
+        xEventGroupSetBits(audio_service->event_group_, AS_EVENT_OPUS_CODEC_EXITED);
         vTaskDelete(NULL);
     }, "opus_codec", 2048 * 12, this, 2, &opus_codec_task_handle_);
 }
 
-void AudioService::Stop() {
-    esp_timer_stop(audio_power_timer_);
+bool AudioService::Stop() {
+    if (audio_power_timer_ != nullptr) {
+        esp_timer_stop(audio_power_timer_);
+    }
     service_stopped_.store(true);
     xEventGroupSetBits(event_group_, AS_EVENT_AUDIO_TESTING_RUNNING |
         AS_EVENT_WAKE_WORD_RUNNING |
@@ -189,6 +200,75 @@ void AudioService::Stop() {
     if (notify_drained && callbacks_.on_playback_drained) {
         callbacks_.on_playback_drained();
     }
+
+    EventBits_t expected = 0;
+    if (audio_input_task_handle_ != nullptr) expected |= AS_EVENT_AUDIO_INPUT_EXITED;
+    if (audio_output_task_handle_ != nullptr) expected |= AS_EVENT_AUDIO_OUTPUT_EXITED;
+    if (opus_codec_task_handle_ != nullptr) expected |= AS_EVENT_OPUS_CODEC_EXITED;
+
+    if (expected != 0) {
+        EventBits_t result = xEventGroupWaitBits(
+            event_group_, expected, pdFALSE, pdTRUE, pdMS_TO_TICKS(5000));
+        if ((result & expected) != expected) {
+            ESP_LOGE(TAG, "Audio task shutdown timed out (events=0x%x expected=0x%x)",
+                     (unsigned)result, (unsigned)expected);
+            return false;
+        }
+    }
+
+    audio_input_task_handle_ = nullptr;
+    audio_output_task_handle_ = nullptr;
+    opus_codec_task_handle_ = nullptr;
+    return true;
+}
+
+void AudioService::Shutdown() {
+    bool stopped = Stop();
+    if (!stopped) {
+        ESP_LOGE(TAG, "Not releasing audio resources because worker shutdown failed");
+        return;
+    }
+
+    if (codec_ != nullptr) {
+        if (codec_->input_enabled()) {
+            codec_->EnableInput(false);
+        }
+        if (codec_->output_enabled()) {
+            codec_->EnableOutput(false);
+        }
+    }
+
+    audio_engine_.reset();
+    audio_debugger_.reset();
+
+    if (audio_power_timer_ != nullptr) {
+        esp_timer_delete(audio_power_timer_);
+        audio_power_timer_ = nullptr;
+    }
+    if (opus_encoder_ != nullptr) {
+        esp_opus_enc_close(opus_encoder_);
+        opus_encoder_ = nullptr;
+    }
+    if (opus_decoder_ != nullptr) {
+        esp_opus_dec_close(opus_decoder_);
+        opus_decoder_ = nullptr;
+    }
+    if (input_resampler_ != nullptr) {
+        esp_ae_rate_cvt_close(input_resampler_);
+        input_resampler_ = nullptr;
+    }
+    if (output_resampler_ != nullptr) {
+        esp_ae_rate_cvt_close(output_resampler_);
+        output_resampler_ = nullptr;
+    }
+
+    codec_ = nullptr;
+    decoder_sample_rate_ = 0;
+    decoder_frame_size_ = 0;
+    decoder_duration_ms_ = OPUS_FRAME_DURATION_MS;
+    audio_engine_initialized_ = false;
+    voice_detected_ = false;
+    service_stopped_.store(true);
 }
 
 bool AudioService::ReadAudioData(std::vector<int16_t>& data, int sample_rate, int samples) {

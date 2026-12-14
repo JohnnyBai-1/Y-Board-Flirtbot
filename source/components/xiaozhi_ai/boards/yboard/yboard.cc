@@ -4,6 +4,7 @@
 #include "button.h"
 #include "config.h"
 #include <esp_log.h>
+#include <memory>
 
 #define TAG "YBoard"
 
@@ -14,6 +15,7 @@
 class YBoard : public WifiBoard {
 private:
     Button boot_button_;
+    std::unique_ptr<NoAudioCodecSimplexPdm> audio_codec_;
 
     void InitializeButtons() {
         // BOOT (GPIO0): only a long press (1.5s) enters Wi-Fi provisioning.
@@ -28,11 +30,17 @@ public:
     }
 
     virtual AudioCodec* GetAudioCodec() override {
-        static NoAudioCodecSimplexPdm audio_codec(
-            AUDIO_INPUT_SAMPLE_RATE, AUDIO_OUTPUT_SAMPLE_RATE,
-            AUDIO_I2S_SPK_GPIO_BCLK, AUDIO_I2S_SPK_GPIO_LRCK, AUDIO_I2S_SPK_GPIO_DOUT,
-            AUDIO_I2S_MIC_GPIO_SCK, AUDIO_I2S_MIC_GPIO_DIN);
-        return &audio_codec;
+        if (!audio_codec_) {
+            audio_codec_ = std::make_unique<NoAudioCodecSimplexPdm>(
+                AUDIO_INPUT_SAMPLE_RATE, AUDIO_OUTPUT_SAMPLE_RATE,
+                AUDIO_I2S_SPK_GPIO_BCLK, AUDIO_I2S_SPK_GPIO_LRCK, AUDIO_I2S_SPK_GPIO_DOUT,
+                AUDIO_I2S_MIC_GPIO_SCK, AUDIO_I2S_MIC_GPIO_DIN);
+        }
+        return audio_codec_.get();
+    }
+
+    virtual void ResetAudioCodec() override {
+        audio_codec_.reset();
     }
 };
 

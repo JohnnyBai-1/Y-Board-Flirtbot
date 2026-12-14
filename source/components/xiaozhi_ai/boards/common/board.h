@@ -70,6 +70,9 @@ public:
     virtual Backlight* GetBacklight() { return nullptr; }
     virtual Led* GetLed();
     virtual AudioCodec* GetAudioCodec() = 0;
+    // Release board-owned audio hardware so another subsystem can reuse it.
+    // Boards that return a long-lived codec may keep the default no-op.
+    virtual void ResetAudioCodec() {}
     virtual bool GetTemperature(float& esp32temp);
     virtual Display* GetDisplay();
     virtual Camera* GetCamera();

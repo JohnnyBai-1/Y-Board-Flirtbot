@@ -9,10 +9,20 @@
 
 NoAudioCodec::~NoAudioCodec() {
     if (rx_handle_ != nullptr) {
-        ESP_ERROR_CHECK(i2s_channel_disable(rx_handle_));
+        if (input_enabled_) {
+            ESP_ERROR_CHECK(i2s_channel_disable(rx_handle_));
+            input_enabled_ = false;
+        }
+        ESP_ERROR_CHECK(i2s_del_channel(rx_handle_));
+        rx_handle_ = nullptr;
     }
     if (tx_handle_ != nullptr) {
-        ESP_ERROR_CHECK(i2s_channel_disable(tx_handle_));
+        if (output_enabled_) {
+            ESP_ERROR_CHECK(i2s_channel_disable(tx_handle_));
+            output_enabled_ = false;
+        }
+        ESP_ERROR_CHECK(i2s_del_channel(tx_handle_));
+        tx_handle_ = nullptr;
     }
 }
 

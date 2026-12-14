@@ -24,3 +24,10 @@ source/managed_components/
 backups/
 *.bak
 nvs/
+
+# Python tools
+__pycache__/
+*.pyc
+
+# Hardware verification captures
+artifacts/

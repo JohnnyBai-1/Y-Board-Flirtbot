@@ -11,6 +11,7 @@
 #include <deque>
 #include <memory>
 #include <functional>
+#include <atomic>
 
 #include "protocol.h"
 #include "ota.h"
@@ -33,6 +34,7 @@
 #define MAIN_EVENT_STOP_LISTENING       (1 << 11)
 #define MAIN_EVENT_STATE_CHANGED        (1 << 12)
 #define MAIN_EVENT_PLAYBACK_DRAINED     (1 << 13)
+#define MAIN_EVENT_SHUTDOWN             (1 << 14)
 
 
 enum AecMode {
@@ -64,6 +66,7 @@ public:
      * It handles all events including network, state changes, and user interactions.
      */
     void Run();
+    void Shutdown();
 
     DeviceState GetDeviceState() const { return state_machine_.GetState(); }
     bool IsVoiceDetected() const { return audio_service_.IsVoiceDetected(); }
@@ -147,6 +150,9 @@ private:
     bool play_popup_on_listening_ = false;  // Flag to play popup sound after state changes to listening
     bool pending_listening_start_ = false;  // Waiting for playback to drain before starting listening (auto mode)
     int clock_ticks_ = 0;
+    int state_listener_id_ = -1;
+    std::atomic<bool> running_{false};
+    std::atomic<bool> shutdown_requested_{false};
     TaskHandle_t activation_task_handle_ = nullptr;
 
 

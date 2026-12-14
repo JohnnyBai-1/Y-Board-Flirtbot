@@ -27,6 +27,7 @@ public:
      * Get the current device state
      */
     DeviceState GetState() const { return current_state_.load(); }
+    void Reset() { current_state_.store(kDeviceStateUnknown); }
 
     /**
      * Attempt to transition to a new state

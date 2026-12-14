@@ -1,15 +1,17 @@
 # Y-Board-Flirtbot — Release Preparation Report
 
-Prepared 2026-12-09, updated 2026-12-14. Status: **published** (v0.1.0-beta.1).
+Prepared 2026-12-09, updated 2026-12-14. Status: **hardware verification candidate** (v0.1.0-beta.2).
 
 ## Published links
 
 - **Repository:** https://github.com/JohnnyBai-1/Y-Board-Flirtbot
 - **Web installer:** https://johnnybai-1.github.io/Y-Board-Flirtbot/web-flash/
-- **Release:** https://github.com/JohnnyBai-1/Y-Board-Flirtbot/releases/tag/v0.1.0-beta.1
+- **Release:** https://github.com/JohnnyBai-1/Y-Board-Flirtbot/releases/tag/v0.1.0-beta.2
 - **Demo videos:**
   - Real-time AI conversation: https://www.youtube.com/watch?v=pS0ONQnJiJw&t=125s
   - FlirtBot non-real-time features: https://www.youtube.com/watch?v=hmQWY1yGB-U&t=2s
+
+Verification gate: [HARDWARE_VERIFICATION.md](HARDWARE_VERIFICATION.md).
 
 ## Version & author
 
@@ -17,7 +19,7 @@ Prepared 2026-12-09, updated 2026-12-14. Status: **published** (v0.1.0-beta.1).
   for the Y-Board, developed on top of FlirtBot + Xiaozhi ESP32.
 - **Author:** Johnny Bai (contact: https://github.com/JohnnyBai-1)
 - **License:** MIT (original code)
-- **Version:** v0.1.0-beta.1
+- **Version:** v0.1.0-beta.2
 
 ## Directory
 
@@ -49,9 +51,10 @@ The release tree root (this repository).
   installer target.
 - **Repository metadata:** description, homepage, and discovery topics set to
   point at the project documentation and live web installer.
-- **Hardware installation verification:** **PENDING.** The public merged image
-  must still be flashed to a physical Y-Board through the documented installer
-  flow and boot-tested.
+- **Hardware installation verification:** **PENDING.** The beta.2 merged image
+  includes lifecycle fixes for AI Mode exit and repeated entry. It has passed a
+  clean build and image/checksum validation, but still requires physical-board
+  regression and soak testing before promotion to v0.1.0 stable.
 
 ## Critical known issue — RESOLVED
 

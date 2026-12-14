@@ -56,7 +56,10 @@ Application::~Application() {
 bool Application::SetDeviceState(DeviceState state) { return state_machine_.TransitionTo(state); }
 
 void Application::Initialize() {
+    shutdown_requested_.store(false);
+    running_.store(false);
     auto& board = Board::GetInstance();
+    state_machine_.Reset();
     SetDeviceState(kDeviceStateStarting);
 
     // Setup the display
@@ -86,9 +89,10 @@ void Application::Initialize() {
     audio_service_.SetCallbacks(callbacks);
 
     // Add state change listeners
-    state_machine_.AddStateChangeListener([this](DeviceState old_state, DeviceState new_state) {
-        xEventGroupSetBits(event_group_, MAIN_EVENT_STATE_CHANGED);
-    });
+    state_listener_id_ = state_machine_.AddStateChangeListener(
+        [this](DeviceState old_state, DeviceState new_state) {
+            xEventGroupSetBits(event_group_, MAIN_EVENT_STATE_CHANGED);
+        });
 
     // Start the clock timer to update the status bar
     esp_timer_start_periodic(clock_timer_handle_, 1000000);
@@ -168,6 +172,7 @@ void Application::Initialize() {
 void Application::Run() {
     // Set the priority of the main task to 10
     vTaskPrioritySet(nullptr, 10);
+    running_.store(true);
 
     const EventBits_t ALL_EVENTS =
         MAIN_EVENT_SCHEDULE | MAIN_EVENT_SEND_AUDIO | MAIN_EVENT_WAKE_WORD_DETECTED |
@@ -176,8 +181,12 @@ void Application::Run() {
         MAIN_EVENT_START_LISTENING | MAIN_EVENT_STOP_LISTENING | MAIN_EVENT_ACTIVATION_DONE |
         MAIN_EVENT_STATE_CHANGED | MAIN_EVENT_PLAYBACK_DRAINED;
 
-    while (true) {
-        auto bits = xEventGroupWaitBits(event_group_, ALL_EVENTS, pdTRUE, pdFALSE, portMAX_DELAY);
+    while (!shutdown_requested_.load()) {
+        auto bits = xEventGroupWaitBits(
+            event_group_, ALL_EVENTS, pdTRUE, pdFALSE, pdMS_TO_TICKS(100));
+        if (bits == 0) {
+            continue;
+        }
 
         if (bits & MAIN_EVENT_ERROR) {
             SetDeviceState(kDeviceStateIdle);
@@ -270,6 +279,47 @@ void Application::Run() {
             }
         }
     }
+
+    running_.store(false);
+    ESP_LOGI(TAG, "Application run loop stopped");
+}
+
+void Application::Shutdown() {
+    shutdown_requested_.store(true);
+    xEventGroupSetBits(event_group_, MAIN_EVENT_SHUTDOWN);
+
+    for (int i = 0; running_.load() && i < 500; ++i) {
+        vTaskDelay(pdMS_TO_TICKS(10));
+    }
+    if (running_.load()) {
+        ESP_LOGE(TAG, "Application run loop did not stop within 5 seconds");
+        return;
+    }
+
+    if (protocol_) {
+        if (protocol_->IsAudioChannelOpened()) {
+            protocol_->CloseAudioChannel(false);
+        }
+        protocol_.reset();
+    }
+
+    {
+        std::lock_guard<std::mutex> lock(mutex_);
+        main_tasks_.clear();
+    }
+
+    if (clock_timer_handle_ != nullptr) {
+        esp_timer_stop(clock_timer_handle_);
+    }
+    if (state_listener_id_ >= 0) {
+        state_machine_.RemoveStateChangeListener(state_listener_id_);
+        state_listener_id_ = -1;
+    }
+
+    audio_service_.Shutdown();
+    Board::GetInstance().ResetAudioCodec();
+    ota_.reset();
+    state_machine_.Reset();
 }
 
 void Application::HandleNetworkConnectedEvent() {
