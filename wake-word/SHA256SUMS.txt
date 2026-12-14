@@ -1,3 +1,3 @@
 4ff80f5fac21484858e4b6742bfa8dd2db4a66bd9352bcea90df2a6486268a12  firmware/y-board-flirtbot-wake-word.bin
 8eb3829ec4430a3893db182bc323240fd6171b74536e0ab93852ea220b4a0f84  firmware/y-board-flirtbot-wake-word-merged.bin
-e1b5ce9b1f87c2a315d8931136caeb6d46590f6cef7e9f4a082874ea3ad2eaf7  source/y-board-flirtbot-wake-word-v1.0.0-source.tar.gz
+7fc7b5a29c5210dca4ecf6cbcc81dcfdcf5a41400f9e020ff031bf0961315007  source/y-board-flirtbot-wake-word-v1.0.0-source.tar.gz

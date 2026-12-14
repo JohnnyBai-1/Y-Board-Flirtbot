@@ -46,5 +46,5 @@
 
 ## "Partition nearly full" build warning
 
-- Expected — the app is ~5.8 MB in a 6 MB factory partition. Large new
+- The current app is about 2.85 MB in a 6 MB factory partition, leaving about 55% free. Large new
   features may need the code trimmed.

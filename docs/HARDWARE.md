@@ -75,4 +75,4 @@ GPIO0. A long press during AI Mode enters Wi-Fi provisioning.
 | phy_init | data | 0xf000 | 0x1000 |
 | factory | app | 0x10000 | 0x600000 (6 MB) |
 
-The app image is ~5.8 MB, leaving ~4 % free in the factory partition.
+The app image is about 2.85 MB, leaving about 55 % free in the factory partition.

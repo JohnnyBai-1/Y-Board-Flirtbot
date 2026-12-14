@@ -17,6 +17,6 @@ Status: **released** (2026-12-14).
 - Merged image includes bootloader, partition table, OTA metadata, application,
   generated font assets, and WakeNet9 model assets.
 - Checksums for both images and the source archive are recorded in SHA256SUMS.txt.
-- Source archive excludes build output, managed components, logs, and local paths.
+- Source archive excludes build output, managed components, logs, and local paths, and includes the Y-Board MIT license, third-party notices, and edition README.
 - Privacy scan found no personal Wi-Fi credentials, tokens, device UUIDs, or
   absolute user paths.

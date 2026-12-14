@@ -39,10 +39,14 @@ license texts are available in each component's source tree.
 - **Source:** https://github.com/espressif/esp-adf-libs (Opus: https://opus-codec.org)
 - **Usage:** Opus audio encoding/decoding for the AI voice stream.
 
-### esp-sr
-- **License:** Apache 2.0 (models may have separate licenses)
+### esp-sr / WakeNet
+- **License:** ESPRESSIF MIT License, with permission limited to use on
+  Espressif products; distributed models remain under Espressif's accompanying
+  license terms.
 - **Source:** https://github.com/espressif/esp-sr
-- **Usage:** Speech recognition framework (wake word / AFE are disabled in this build; only the raw audio path is used).
+- **Usage:** The wake-word edition enables AFE and the bundled WakeNet9 model
+  wn9_hiesp (“Hi ESP”). The FlirtBot AI Mode edition disables WakeNet/AFE
+  and uses only the audio input path with server-side voice detection.
 
 ### esp_codec_dev
 - **License:** Apache 2.0
