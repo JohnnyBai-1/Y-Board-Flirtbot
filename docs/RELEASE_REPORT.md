@@ -6,6 +6,7 @@ Prepared 2026-12-09, updated 2026-12-14. Status: **published** (v0.1.0-beta.1).
 
 - **Repository:** https://github.com/JohnnyBai-1/Y-Board-Flirtbot
 - **Web installer:** https://johnnybai-1.github.io/Y-Board-Flirtbot/web-flash/
+- **Release:** https://github.com/JohnnyBai-1/Y-Board-Flirtbot/releases/tag/v0.1.0-beta.1
 - **Demo videos:**
   - Real-time AI conversation: https://www.youtube.com/watch?v=pS0ONQnJiJw&t=125s
   - FlirtBot non-real-time features: https://www.youtube.com/watch?v=hmQWY1yGB-U&t=2s
@@ -42,6 +43,15 @@ The release tree root (this repository).
   personal accounts, or absolute local paths in the release tree.
 - **License: compliant.** All third-party components are MIT / BSD / Apache 2.0
   / LGPL (see `THIRD_PARTY_NOTICES.md`).
+
+- **Release assets:** `y-board-ai.bin`, `y-board-ai-merged.bin`, and
+  `SHA256SUMS.txt` published on GitHub Releases; local hashes match the web
+  installer target.
+- **Repository metadata:** description, homepage, and discovery topics set to
+  point at the project documentation and live web installer.
+- **Hardware installation verification:** **PENDING.** The public merged image
+  must still be flashed to a physical Y-Board through the documented installer
+  flow and boot-tested.
 
 ## Critical known issue — RESOLVED
 

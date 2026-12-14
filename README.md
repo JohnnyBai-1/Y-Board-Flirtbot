@@ -71,6 +71,14 @@ then click Install again. 若未识别,按住 **BOOT** → 按一下 **RESET** �
 
 The installer files live in `web-flash/` (`index.html` + `manifest.json`).
 
+## Download / 下载
+
+- [Release v0.1.0-beta.1](https://github.com/JohnnyBai-1/Y-Board-Flirtbot/releases/tag/v0.1.0-beta.1)
+- [SHA-256 checksums](https://github.com/JohnnyBai-1/Y-Board-Flirtbot/releases/download/v0.1.0-beta.1/SHA256SUMS.txt)
+
+The web installer is recommended for Y-Board v4. Download the separate app
+image when you already have a compatible bootloader and partition table.
+
 ---
 
 ## Hardware Requirements
