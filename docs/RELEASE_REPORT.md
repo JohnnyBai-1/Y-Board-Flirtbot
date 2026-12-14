@@ -7,6 +7,7 @@ Prepared 2026-12-09, updated 2026-12-14. Status: **stable release** (v1.0.0).
 - **Repository:** https://github.com/JohnnyBai-1/Y-Board-Flirtbot
 - **Web installer:** https://johnnybai-1.github.io/Y-Board-Flirtbot/web-flash/
 - **Release:** https://github.com/JohnnyBai-1/Y-Board-Flirtbot/releases/tag/v1.0.0
+- **Wake-Word Edition release:** https://github.com/JohnnyBai-1/Y-Board-Flirtbot/releases/tag/wake-word-v1.0.0
 - **Demo videos:**
   - Real-time AI conversation: https://www.youtube.com/watch?v=pS0ONQnJiJw&t=125s
   - FlirtBot non-real-time features: https://www.youtube.com/watch?v=hmQWY1yGB-U&t=2s

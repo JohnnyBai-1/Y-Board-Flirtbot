@@ -2,6 +2,16 @@
 
 All notable changes to Y-Board-Flirtbot are documented here.
 
+## [Wake-Word Edition 1.0.0] - 2026-12-14
+
+### Added
+- Published the standalone pure-AI Y-Board firmware as a second edition.
+- Added Y-Board AFE/WakeNet9 support for the local “Hi Espressif” wake word.
+- Added OLED, RGB state feedback, center-button chat toggle, rotary volume,
+  and BOOT long-press Wi-Fi provisioning.
+- Added a dedicated browser installer, 8 MB merged image, checksum file, and
+  reproducible source archive under wake-word/.
+
 ## [1.0.0] - 2026-12-14
 
 First stable public release.

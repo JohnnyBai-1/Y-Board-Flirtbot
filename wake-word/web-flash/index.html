@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Y-Board-Flirtbot Wake-Word Edition Installer</title>
+  <style>
+    body { font-family: -apple-system, system-ui, sans-serif; max-width: 640px; margin: 2rem auto; padding: 0 1rem; line-height: 1.5; color: #1a1a1a; }
+    h1 { font-size: 1.5rem; }
+    .steps { background: #f5f5f7; border-radius: 8px; padding: 1rem 1.25rem; }
+    .steps ol { margin: 0; padding-left: 1.25rem; }
+    code { background: #eee; padding: 0 4px; border-radius: 4px; }
+    esp-web-install-button { display: block; margin: 1.5rem 0; }
+    button[slot="activate"] { font-size: 1.05rem; padding: 0.75rem 1.5rem; border: 0; border-radius: 8px; background: #0a66c2; color: #fff; cursor: pointer; }
+    button[slot="activate"]:hover { background: #08529c; }
+  </style>
+  <script type="module" src="https://unpkg.com/esp-web-tools@10/dist/web/install-button.js?module"></script>
+</head>
+<body>
+  <h1>Y-Board-Flirtbot — Wake-Word Edition</h1>
+  <p>Flash the pure Xiaozhi AI firmware with WakeNet9 voice activation onto your BYU Y-Board from the browser.</p>
+
+  <div class="steps">
+    <strong>Before you start</strong>
+    <ol>
+      <li>Use Chrome or Edge on a desktop computer.</li>
+      <li>Connect the Y-Board with a <strong>data</strong> USB cable.</li>
+      <li>If the board is not detected, hold <code>BOOT</code>, tap <code>RESET</code>, release <code>BOOT</code>, then click Install again.</li>
+    </ol>
+  </div>
+
+  <esp-web-install-button manifest="./manifest.json">
+    <button slot="activate">Install Firmware</button>
+    <span slot="unsupported">Your browser does not support Web Serial. Use Chrome or Edge.</span>
+    <span slot="not-allowed">Allow this page to open a serial port.</span>
+    <span slot="failed">Installation failed. Re-enter download mode (BOOT + RESET) and retry.</span>
+    <span slot="installing">Installing… do not disconnect the board.</span>
+    <span slot="installed">Installed! The board will restart.</span>
+  </esp-web-install-button>
+
+  <p><strong>Important:</strong> this is the <em>Pure AI Wake-Word Edition</em>.
+  It replaces the FlirtBot AI Mode firmware layout and does not include the
+  FlirtBot phrase library, phone control, alarms, or emergency display.</p>
+
+  <p>The installer writes the full 8 MB image, including the WakeNet9 model
+  assets, bootloader, partition table, application, and OTA metadata.</p>
+
+  <p>After flashing, hold <strong>BOOT</strong> for about 1.5 seconds to enter
+  Wi-Fi configuration, activate the device in the Xiaozhi console, then say
+  <strong>“Hi Espressif”</strong> to wake it. The center button toggles chat and
+  the rotary encoder controls volume.</p>
+</body>
+</html>
