@@ -45,6 +45,15 @@
   <p>The installer writes the full 8 MB image, including the WakeNet9 model
   assets, bootloader, partition table, application, and OTA metadata.</p>
 
+  <div class="steps">
+    <strong>Why is this a separate firmware?</strong>
+    <p>WakeNet9 needs AFE and continuous access to the shared PDM microphone.
+    FlirtBot AI Mode uses that same microphone and speaker for phrase recording,
+    playback, and a controlled audio handoff, while using server-side voice
+    detection. The two editions also use different partition layouts and model
+    assets, so they are installed separately rather than enabled together.</p>
+  </div>
+
   <p>After flashing, hold <strong>BOOT</strong> for about 1.5 seconds to enter
   Wi-Fi configuration, activate the device in the Xiaozhi console, then say
   <strong>“Hi Espressif”</strong> to wake it. The center button toggles chat and

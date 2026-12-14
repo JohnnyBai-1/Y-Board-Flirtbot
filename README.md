@@ -34,6 +34,28 @@ AI."**
   [browser installer](https://johnnybai-1.github.io/Y-Board-Flirtbot/wake-word/web-flash/)
   and [v1.0.0 release](https://github.com/JohnnyBai-1/Y-Board-Flirtbot/releases/tag/wake-word-v1.0.0).
 
+### Why wake-word and FlirtBot AI Mode are separate editions
+
+The current firmware cannot enable the WakeNet9 wake word while also running
+the FlirtBot AI Mode design:
+
+- The Y-Board has one PDM microphone and one I2S speaker. FlirtBot recording
+  and phrase playback own those channels until entering AI Mode. WakeNet9
+  requires the microphone continuously for AFE inference, so it cannot run at
+  the same time as FlirtBot's audio tasks.
+- The AI Mode integration deliberately disables AFE and WakeNet and uses
+  push-to-start with server-side voice detection. This frees the audio engine
+  and preserves internal SRAM for FlirtBot, Wi-Fi, TLS, and the web server.
+- WakeNet9 and AFE need model assets and their own partition layout. The
+  wake-word build uses two OTA application slots plus a 2 MB assets partition;
+  the FlirtBot build uses one 6 MB factory application partition.
+- A combined always-listening design would require shared audio ownership,
+  WakeNet/AFE teardown and restart, a larger unified partition plan, and a new
+  memory budget. It is not a simple configuration switch.
+
+For those reasons, users select one edition at install time. Switching editions
+requires the matching installer.
+
 ## Demo Videos
 
 - **Real-time AI conversation:** https://www.youtube.com/watch?v=pS0ONQnJiJw&t=125s
