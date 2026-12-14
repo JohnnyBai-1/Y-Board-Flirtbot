@@ -7,6 +7,7 @@
 | Spec | Value |
 |---|---|
 | MCU | ESP32-S3-WROOM-1 |
+| MCU silicon revision | ESP32-S3 v0.2 (observed in project device boot logs) |
 | Flash | 8 MB |
 | PSRAM | 2 MB **QUAD** (not octal), 40 MHz |
 | CPU | 160 MHz (default) |
