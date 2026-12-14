@@ -7,6 +7,7 @@ source/build/
 *.map
 *.bin
 !firmware/*.bin
+!wake-word/firmware/*.bin
 
 # ESP-IDF generated
 source/managed_components/
