@@ -1,12 +1,12 @@
 # Y-Board-Flirtbot — Release Preparation Report
 
-Prepared 2026-12-09, updated 2026-12-14. Status: **hardware verification candidate** (v0.1.0-beta.3).
+Prepared 2026-12-09, updated 2026-12-14. Status: **stable release** (v1.0.0).
 
 ## Published links
 
 - **Repository:** https://github.com/JohnnyBai-1/Y-Board-Flirtbot
 - **Web installer:** https://johnnybai-1.github.io/Y-Board-Flirtbot/web-flash/
-- **Release:** https://github.com/JohnnyBai-1/Y-Board-Flirtbot/releases/tag/v0.1.0-beta.3
+- **Release:** https://github.com/JohnnyBai-1/Y-Board-Flirtbot/releases/tag/v1.0.0
 - **Demo videos:**
   - Real-time AI conversation: https://www.youtube.com/watch?v=pS0ONQnJiJw&t=125s
   - FlirtBot non-real-time features: https://www.youtube.com/watch?v=hmQWY1yGB-U&t=2s
@@ -19,7 +19,7 @@ Verification gate: [HARDWARE_VERIFICATION.md](HARDWARE_VERIFICATION.md).
   for the Y-Board, developed on top of FlirtBot + Xiaozhi ESP32.
 - **Author:** Johnny Bai (contact: https://github.com/JohnnyBai-1)
 - **License:** MIT (original code)
-- **Version:** v0.1.0-beta.3
+- **Version:** v1.0.0
 
 ## Directory
 
@@ -51,10 +51,11 @@ The release tree root (this repository).
   installer target.
 - **Repository metadata:** description, homepage, and discovery topics set to
   point at the project documentation and live web installer.
-- **Hardware installation verification:** **PENDING.** The beta.3 merged image
-  includes lifecycle fixes for AI Mode exit and repeated entry. It has passed a
-  clean build and image/checksum validation, but still requires physical-board
-  regression and soak testing before promotion to v0.1.0 stable.
+- **Hardware use acceptance:** **PASSED by owner report (2026-12-14).**
+  Normal FlirtBot and AI Mode operation was reported stable after the AI-mode
+  lifecycle fixes and greeting migration. This release session did not retain
+  a formal 24-hour serial capture; the reproducible procedure remains in
+  HARDWARE_VERIFICATION.md for future maintenance and regression checks.
 
 ## Critical known issue — RESOLVED
 

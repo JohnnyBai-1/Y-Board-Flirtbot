@@ -72,7 +72,7 @@ def analyze(path: Path) -> dict:
             })
 
     fatal = [line.strip() for line in lines if FATAL_RE.search(line)]
-    boots = sum("FlirtBot v1.3.2 ready" in line for line in lines)
+    boots = sum("FlirtBot v1.0.0 ready" in line for line in lines)
     entries = sum("Center LONG-PRESS: enter AI Mode" in line for line in lines)
     exits = sum("Center LONG-PRESS: exit AI Mode" in line for line in lines)
     restore_failures = sum("Failed to restore FlirtBot" in line for line in lines)

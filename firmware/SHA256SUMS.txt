@@ -1,2 +1,2 @@
-f4a59ea32df2721d2442d88e9785a41551ca32a9808dd3c027b21ef493cb9b76  y-board-flirtbot.bin
-fc209d9279bdff979d5e6080e8dfbcbab06b12e679487decaa4cffbbc2fe235f  y-board-flirtbot-merged.bin
+9df441001cfd130fdd532cbe8888cef65e721e51bf3b144c366ba2b11d09b72b  y-board-flirtbot.bin
+785515367158cddf459341383a3edd10f5b0b380a0a6d42de21b245c955c9d3b  y-board-flirtbot-merged.bin

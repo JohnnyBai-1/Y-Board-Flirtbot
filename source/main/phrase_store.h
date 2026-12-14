@@ -117,10 +117,25 @@ static bool isCowbotGreeting(const char *text) {
            !strcmp(normalized, "iamcowbot");
 }
 
+static bool isInterimFlirtBotGreeting(const char *text) {
+    if (!text) return false;
+    char normalized[80] = {};
+    size_t n = 0;
+    for (const unsigned char *p = (const unsigned char *)text; *p && n + 1 < sizeof(normalized); ++p) {
+        if (*p >= 'A' && *p <= 'Z') {
+            normalized[n++] = (char)(*p - 'A' + 'a');
+        } else if ((*p >= 'a' && *p <= 'z') || (*p >= '0' && *p <= '9')) {
+            normalized[n++] = (char)*p;
+        }
+    }
+    normalized[n] = 0;
+    return !strcmp(normalized, "imflirtbot");
+}
+
 static bool migrateCowbotGreeting() {
     for (auto &entry : phrases[0]) {
-        if (entry.id == 1 && isCowbotGreeting(entry.text.en)) {
-            snprintf(entry.text.en, sizeof(entry.text.en), "%s", "I'm FlirtBot");
+        if (entry.id == 1 && (isCowbotGreeting(entry.text.en) || isInterimFlirtBotGreeting(entry.text.en))) {
+            snprintf(entry.text.en, sizeof(entry.text.en), "%s", "Hello I'm FlirtBot");
             return true;
         }
     }

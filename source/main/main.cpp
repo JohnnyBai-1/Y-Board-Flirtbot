@@ -31,7 +31,7 @@
 #include "ai_mode.h"
 
 // ==============================================
-// FlirtBot v1.3.2 - ESP32-S3 Y-Board
+// FlirtBot v1.0.0 - ESP32-S3 Y-Board
 // 包含：C4触发、数字键点播、下键停止、防连按崩溃
 // ==============================================
 
@@ -77,7 +77,7 @@ struct Phrase {
 };
 
 Phrase greetings[] = {
-    {"I'm FlirtBot", "你好呀！", "Ni hao ya!"},
+    {"Hello I'm FlirtBot", "你好呀！", "Ni hao ya!"},
     {"How are you?", "你好吗？", "Ni hao ma?"},
     {"Nice to see you!", "很高兴见到你！", "Hen gao xing!"},
     {"Have a great day!", "祝你今天愉快！", "Zhu ni kai xin!"},
@@ -1204,7 +1204,7 @@ bool usbOverflow = false;
 bool usbReady = false;
 void processUSBLine(char *line) {
     if (!strcmp(line, "PING")) {
-        printf("UPLOAD_OK PONG v1.3.2 stdin=NONBLOCK SD=%d Speaker=%d Mic=%d\n", sdReady, speakerReady, microphoneReady);
+        printf("UPLOAD_OK PONG v1.0.0 stdin=NONBLOCK SD=%d Speaker=%d Mic=%d\n", sdReady, speakerReady, microphoneReady);
     } else if (!strcmp(line, "C4_IR_LEARN")) {
         irLearnArmed.store(true);
         printf("C4_IR READY: press OK on the remote once\n");
@@ -1574,7 +1574,7 @@ extern "C" void app_main(void) {
     lastBlink = millis();
 
     ESP_LOGI(TAG, "===========================");
-    ESP_LOGI(TAG, "FlirtBot v1.3.2 ready");
+    ESP_LOGI(TAG, "FlirtBot v1.0.0 ready");
 
     unsigned long lastDraw = 0;
 

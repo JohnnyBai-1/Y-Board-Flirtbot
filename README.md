@@ -8,7 +8,7 @@ It gives every Y-Board owner hands-free, bilingual (English / Chinese) AI
 conversation for daily chat, language learning, and exploring AI — **no
 programming experience required**.
 
-> **Author:** [Johnny Bai](https://github.com/JohnnyBai-1) — **Version:** v0.1.0-beta.3
+> **Author:** [Johnny Bai](https://github.com/JohnnyBai-1) — **Version:** v1.0.0
 
 ---
 
@@ -73,8 +73,8 @@ The installer files live in `web-flash/` (`index.html` + `manifest.json`).
 
 ## Download / 下载
 
-- [Release v0.1.0-beta.3](https://github.com/JohnnyBai-1/Y-Board-Flirtbot/releases/tag/v0.1.0-beta.3)
-- [SHA-256 checksums](https://github.com/JohnnyBai-1/Y-Board-Flirtbot/releases/download/v0.1.0-beta.3/SHA256SUMS.txt)
+- [Release v1.0.0](https://github.com/JohnnyBai-1/Y-Board-Flirtbot/releases/tag/v1.0.0)
+- [SHA-256 checksums](https://github.com/JohnnyBai-1/Y-Board-Flirtbot/releases/download/v1.0.0/SHA256SUMS.txt)
 
 The web installer is recommended for Y-Board v4. Download the separate app
 image when you already have a compatible bootloader and partition table.
@@ -156,9 +156,9 @@ source/
   emergency mode is now visual-only (LED + OLED animation, no audio).
 - **Session length** — the Xiaozhi cloud may end a long session with a
   `goodbye`; press the center button to start a new session.
-- **Firmware size** — the app partition is ~4 % free.
-- **Memory headroom** — internal SRAM can dip to ~11 KB during long TTS;
-  long-term stress testing is ongoing.
+- **Firmware size** — the app partition has about 55 % free.
+- **Memory headroom** — internal SRAM can dip to ~11 KB during long TTS; use
+  tools/verify_release_soak.py when collecting a formal 24-hour trend.
 - **No wake word / AEC** — push-to-start + server-side VAD, not always-listening.
 
 ## Troubleshooting

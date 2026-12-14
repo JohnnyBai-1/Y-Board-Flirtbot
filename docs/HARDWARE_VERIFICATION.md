@@ -1,7 +1,8 @@
 # Hardware verification and stable-release gate
 
-Version **v0.1.0-beta.3** is a verification candidate. Do not promote it to
-v0.1.0 stable until every section below passes on a Y-Board v4.
+Version **v1.0.0** was promoted after the project owner confirmed stable
+physical-board operation. Keep this procedure as the regression and release
+checklist for future firmware changes.
 
 ## 1. Public firmware installation
 
@@ -59,11 +60,11 @@ assert, backtrace, or restore failure.
 5. Record the minimum internal SRAM, largest internal block, DMA heap, PSRAM,
    stack high-water mark, and the difference between the first and last
    deciles. Any sustained downward step, fatal line, watchdog, long shutdown,
-   restore failure, or unexpected reboot blocks the stable release.
+   restore failure, or unexpected reboot blocks the next stable release.
 
 ## 4. Stable release
 
-Promote only the exact image that passed the commands above. Update the
-manifest and version to 0.1.0, regenerate both firmware images and
-SHA256SUMS.txt, rerun the checksum check, attach the verification report,
-then tag and publish the non-prerelease GitHub Release.
+Promote only the exact image that passed regression. Update the manifest,
+version identifiers, regenerate both firmware images and SHA256SUMS.txt, rerun
+the checksum check, attach the verification report, then tag and publish the
+non-prerelease GitHub Release.

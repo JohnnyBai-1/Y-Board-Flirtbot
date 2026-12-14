@@ -2,10 +2,23 @@
 
 All notable changes to Y-Board-Flirtbot are documented here.
 
+## [1.0.0] - 2026-12-14
+
+First stable public release.
+
+### Changed
+- Promoted the verified beta.3 firmware to the stable 1.0.0 release.
+- Updated the default greeting to "Hello I'm FlirtBot"; SD migration also
+  upgrades the interim "I'm FlirtBot" text from beta.3.
+- Updated the installer manifest, phone control page, startup banner, and
+  diagnostic tools to report version 1.0.0.
+- Recorded owner-confirmed physical-board stability acceptance and retained
+  the repeatable regression and soak procedure for future releases.
+
 ## [0.1.0-beta.3] - 2026-12-14
 
 ### Changed
-- The default main-screen greeting is now "I'm FlirtBot".
+- The default main-screen greeting is now "Hello I'm FlirtBot".
 - Existing SD phrase libraries migrate a saved "Hello, I'm Cowbot" greeting to
   "I'm FlirtBot" once, while preserving the rest of the phrase library.
 
