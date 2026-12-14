@@ -1,4 +1,4 @@
-# Y-Board-AI — Release Preparation Report
+# Y-Board-Flirtbot — Release Preparation Report
 
 Prepared 2026-12-09, updated 2026-12-14. Status: **published** (v0.1.0-beta.1).
 
@@ -13,7 +13,7 @@ Prepared 2026-12-09, updated 2026-12-14. Status: **published** (v0.1.0-beta.1).
 
 ## Version & author
 
-- **Project:** Y-Board-AI — an independent, general-purpose AI voice assistant
+- **Project:** Y-Board-Flirtbot — an independent, general-purpose AI voice assistant
   for the Y-Board, developed on top of FlirtBot + Xiaozhi ESP32.
 - **Author:** Johnny Bai (contact: https://github.com/JohnnyBai-1)
 - **License:** MIT (original code)
@@ -44,7 +44,7 @@ The release tree root (this repository).
 - **License: compliant.** All third-party components are MIT / BSD / Apache 2.0
   / LGPL (see `THIRD_PARTY_NOTICES.md`).
 
-- **Release assets:** `y-board-ai.bin`, `y-board-ai-merged.bin`, and
+- **Release assets:** `y-board-flirtbot.bin`, `y-board-flirtbot-merged.bin`, and
   `SHA256SUMS.txt` published on GitHub Releases; local hashes match the web
   installer target.
 - **Repository metadata:** description, homepage, and discovery topics set to

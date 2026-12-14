@@ -1,6 +1,6 @@
 # Contributing
 
-Thanks for your interest in contributing to Y-Board-AI.
+Thanks for your interest in contributing to Y-Board-Flirtbot.
 
 ## How to contribute
 

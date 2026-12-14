@@ -1,12 +1,12 @@
 {
-  "name": "Y-Board-AI",
+  "name": "Y-Board-Flirtbot",
   "version": "0.1.0-beta.1",
   "home_assistant_domain": "",
   "builds": [
     {
       "chipFamily": "ESP32-S3",
       "parts": [
-        { "path": "../firmware/y-board-ai-merged.bin", "offset": 0 }
+        { "path": "../firmware/y-board-flirtbot-merged.bin", "offset": 0 }
       ]
     }
   ]

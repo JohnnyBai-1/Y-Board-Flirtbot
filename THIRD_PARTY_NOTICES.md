@@ -1,6 +1,6 @@
 # Third-Party Notices
 
-Y-Board-AI builds on the following third-party open-source projects. Their
+Y-Board-Flirtbot builds on the following third-party open-source projects. Their
 copyright notices and licenses are reproduced below in summary form. Full
 license texts are available in each component's source tree.
 
@@ -75,7 +75,7 @@ license texts are available in each component's source tree.
 ## BYU Y-Board
 
 The Y-Board is a custom ESP32-S3 board produced by Brigham Young
-University. Y-Board-AI is firmware that runs on that hardware. It does **not**
+University. Y-Board-Flirtbot is firmware that runs on that hardware. It does **not**
 include or redistribute any BYU-provided library code or course materials.
 Students using this project are responsible for complying with their course's
 academic-integrity policies.

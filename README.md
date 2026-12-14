@@ -1,4 +1,4 @@
-# Y-Board-AI
+# Y-Board-Flirtbot
 
 An independent, general-purpose **AI voice assistant** for the BYU Y-Board
 (ESP32-S3), developed on top of the FlirtBot robot firmware and the
@@ -172,7 +172,7 @@ MIT (see `LICENSE`). Third-party components retain their own licenses — see
 
 ## Credits
 
-- **Johnny Bai** — Y-Board-AI integration and the FlirtBot robot firmware.
+- **Johnny Bai** — Y-Board-Flirtbot integration and the FlirtBot robot firmware.
 - **BYU** — the Y-Board hardware platform.
 - **[Xiaozhi ESP32](https://github.com/78/xiaozhi-esp32)** (Xiaoxia) — the AI
   voice assistant engine.

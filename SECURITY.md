@@ -11,7 +11,7 @@ report them privately to the maintainer (Johnny Bai). Include:
 
 ## Privacy model
 
-Y-Board-AI does **not** store any personal Wi-Fi credentials or device
+Y-Board-Flirtbot does **not** store any personal Wi-Fi credentials or device
 activation tokens in this repository. At runtime:
 
 - Wi-Fi credentials and the Xiaozhi device UUID are stored in the ESP32 NVS

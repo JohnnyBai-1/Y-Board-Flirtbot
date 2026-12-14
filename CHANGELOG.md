@@ -1,6 +1,6 @@
 # Changelog
 
-All notable changes to Y-Board-AI are documented here.
+All notable changes to Y-Board-Flirtbot are documented here.
 
 ## [0.1.0-beta.1] - 2026-12-14
 
