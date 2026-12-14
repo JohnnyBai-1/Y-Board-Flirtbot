@@ -1,12 +1,12 @@
 # Y-Board-Flirtbot
 
-An independent, general-purpose **AI voice assistant** for the BYU Y-Board
+An independent, general-purpose **AI voice assistant** for the BYU Y-Board v4
 (ESP32-S3), developed on top of the FlirtBot robot firmware and the
 [Xiaozhi ESP32](https://github.com/78/xiaozhi-esp32) engine.
 
-It gives every Y-Board owner hands-free, bilingual (English / Chinese) AI
-conversation for daily chat, language learning, and exploring AI — **no
-programming experience required**.
+It provides hands-free, bilingual (English / Chinese) AI conversation for
+daily chat, language learning, and exploring AI — **no programming experience
+required**.
 
 > **Author:** [Johnny Bai](https://github.com/JohnnyBai-1) — **Version:** v1.0.0
 
@@ -70,7 +70,7 @@ requires the matching installer.
 1. **Flash the firmware** — use the web installer (below) or `esptool`.
 2. **Connect Wi-Fi** — long-press the center button to enter AI Mode, then
    long-press **BOOT** to open the `Xiaozhi-XXXX` hotspot and pick your network.
-3. **Activate your AI** — open the Xiaozhi console and register the device with
+3. **Activate your AI** — open the [Xiaozhi console](https://xiaozhi.me/) and register the device with
    the activation code shown on the OLED / serial log.
 4. **Talk** — long-press the center button to enter AI Mode; the device starts
    listening automatically. Long-press again to exit.
@@ -80,7 +80,7 @@ requires the matching installer.
 1. **烧录固件** — 使用下方网页一键烧录,或用 `esptool`。
 2. **连接 Wi-Fi** — 长按中央键进入 AI 模式,再长按 **BOOT** 键打开
    `Xiaozhi-XXXX` 热点并选择你的网络。
-3. **激活 AI** — 在小智控制台注册设备,输入 OLED / 串口显示的激活码。
+3. **激活 AI** — 打开 [小智控制台](https://xiaozhi.me/) 注册设备,输入 OLED / 串口显示的激活码。
 4. **开始对话** — 长按中央键进入 AI 模式,设备会自动开始聆听。再次长按退出。
 
 ---
@@ -139,7 +139,8 @@ for the phone-control page.
 
 ## Building from Source
 
-See `docs/BUILD.md` (ESP-IDF 5.5.x + Arduino-ESP32 3.3.x). Release acceptance steps are documented in `docs/HARDWARE_VERIFICATION.md`.
+See `docs/BUILD.md` (ESP-IDF 5.5.x + Arduino-ESP32 3.3.x). Release acceptance steps are documented in
+`docs/HARDWARE_VERIFICATION.md`.
 
 ## System Architecture
 
@@ -179,6 +180,8 @@ source/
 - AI Mode entry releases the web server (~16 KB task) and SoftAP, freeing
   ~55 KB of internal SRAM.
 - Per-5-second SRAM / PSRAM / DMA / stack monitoring during AI Mode.
+- The current application image is about 2.85 MB, leaving about 55% of the
+  6 MB factory partition free.
 
 ## Known Issues
 
@@ -187,7 +190,6 @@ source/
   emergency mode is now visual-only (LED + OLED animation, no audio).
 - **Session length** — the Xiaozhi cloud may end a long session with a
   `goodbye`; press the center button to start a new session.
-- **Firmware size** — the app partition has about 55 % free.
 - **Memory headroom** — internal SRAM can dip to ~11 KB during long TTS; use
   tools/verify_release_soak.py when collecting a formal 24-hour trend.
 - **No wake word / AEC** — push-to-start + server-side VAD, not always-listening.

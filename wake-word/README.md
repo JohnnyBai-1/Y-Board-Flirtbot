@@ -62,7 +62,7 @@ partition table, OTA metadata, application, and WakeNet9/font assets.
 3. Click Install Firmware and choose the serial port.
 4. Hold BOOT for about 1.5 seconds to enter Wi-Fi provisioning.
 5. Connect to the Xiaozhi setup hotspot and configure your Wi-Fi network.
-6. Register the activation code in the Xiaozhi console.
+6. Register the activation code in the [Xiaozhi console](https://xiaozhi.me/).
 7. Say “Hi ESP” and speak.
 
 Switching between the FlirtBot AI Mode edition and this edition requires the
